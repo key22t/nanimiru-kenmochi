@@ -27,7 +27,20 @@
     </div>
     <div class="app">
         <div class="top-ui">
-
+            <div class="history-import">
+                <label for="history-zip">
+                    YouTubeの再生履歴を読み込む(zipファイル)
+                </label>
+                <button id="reset-history">
+                    再生履歴をリセット
+                </button>
+                <input
+                    type="file"
+                    id="history-zip"
+                    accept=".zip,application/zip"
+                >
+                <p id="history-status"></p>
+            </div>
             <div class="search-bar">
                 <input
                     type="text"
@@ -39,7 +52,13 @@
                 <button id="search-button">検索</button>
 
             </div>
-
+            <label class="live-archive-only">
+                <input
+                    type="checkbox"
+                    id="live-archive-only"
+                >
+                配信アーカイブのみ表示
+            </label>
             <div class="filter-row">
                 <div class="dropdown" id="sort-dropdown">
                     <button class="filter-button">
@@ -61,7 +80,10 @@
                         </div>
                         <div class="dropdown-item" data-value="short">
                             短い順
-                        </div>                                        
+                        </div>
+                        <div class="dropdown-item" data-value="views">
+                            視聴回数が多い順(履歴ファイル必須！)
+                        </div>
                     </div>
                 </div>
                 <div class="dropdown" id="genre-dropdown">
@@ -244,7 +266,6 @@
                 </div>                
 
             </div>
-
         </div>
 
         <div id="introduce">
@@ -267,7 +288,7 @@
         </div>
 
         <div id="video-list"></div>
-
+        <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
         <script src="script.js"></script>
     </div>
 </body>

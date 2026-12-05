@@ -68,6 +68,43 @@ body {
     margin: 0 auto 20px auto;
 }
 
+/* ZIPファイル選択欄の標準表示を隠す */
+#history-zip {
+    display: none;
+}
+
+/* ファイル選択用ラベルをボタン風にする */
+.history-import label {
+    display: inline-block;
+    cursor: pointer;
+    padding: 8px 16px;
+    background-color: #b45050;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.history-import label:hover {
+    background-color: #7f3232;
+}
+
+/* 再生履歴リセットボタン */
+#reset-history {
+    margin-top: 8px;
+    padding: 7px 10px;
+    background-color: silver;
+    color: #333;
+    border: 1px solid #333;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+#reset-history:hover {
+    background-color: #555;
+}
+
 .search-bar{
     display: flex;
     width: 100%;
