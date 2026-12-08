@@ -110,6 +110,7 @@ body {
     width: 100%;
     max-width: 900px;
     margin: 0 auto;
+    margin-bottom: 5px;
     border: 1px solid #674D9E;
     border-radius: 15px;
     overflow: hidden;
@@ -333,6 +334,12 @@ select{
     text-align: center;
 }
 
+.horizon {
+    color: #a59caa;
+    font-size: 20px;
+    font-weight: normal;
+}
+
 .name{
     font-size:22px;
     font-weight:bold;
@@ -347,10 +354,15 @@ select{
 
 .notice{
     font-size: 11px;
-    color: #444;
+    color: #333;
     margin-top: 15px;
     /* text-align: left; */
     font-weight: normal;
+}
+
+.membership{
+    font-size: 15px;
+    color: #444;
 }
 
 .thumbnail {
