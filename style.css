@@ -334,10 +334,12 @@ select{
     text-align: center;
 }
 
-.horizon {
-    color: #a59caa;
-    font-size: 20px;
-    font-weight: normal;
+.introduce-divider {
+    width: 100%;
+    border: none;
+    border-top: 3px dashed #a59caa;
+    margin :20px 0;
+    flex-shrink: 0;
 }
 
 .name{
