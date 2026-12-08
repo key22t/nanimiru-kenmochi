@@ -175,10 +175,15 @@ function displayVideos(videoData) {
         viewCount.textContent =
             `視聴回数：${(video.viewCount || 0).toLocaleString()}回`;
 
+        // 動画情報を追加
         info.appendChild(title);
         info.appendChild(duration);
         info.appendChild(date);
-        info.appendChild(viewCount);
+
+        // 再生履歴が読み込まれている場合のみ追加
+        if (localStorage.getItem("viewCountsUpdatedAt")) {
+            info.appendChild(viewCount);
+        }
 
         card.appendChild(info);
 
