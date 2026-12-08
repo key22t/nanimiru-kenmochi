@@ -109,6 +109,7 @@ const durationLabels = {
 
 };
 
+//再生時間を時分秒に戻す
 function formatDuration(seconds) {
 
     const hours =
@@ -122,6 +123,7 @@ function formatDuration(seconds) {
     return `${hours}時間${minutes}分`;
 }
 
+//画面を表示
 function displayVideos(videoData) {
 
     const videoList =
@@ -201,6 +203,7 @@ function displayVideos(videoData) {
     }
 }
 
+//操作した際に説明文を消す
 function hideIntroduce(){
 
     const introduce =
@@ -214,6 +217,7 @@ function hideIntroduce(){
 
 }
 
+//画面を更新
 function updateDisplay() {
 
     console.log(currentSort);
@@ -360,6 +364,7 @@ function updateDisplay() {
     displayVideos(result);
 }
 
+//動画を読み込み
 async function loadVideos() {
 
     // 通常動画を読み込む
@@ -379,6 +384,7 @@ async function loadVideos() {
     //保存済みの視聴回数を復元
     loadSavedViewCounts();
     displayHistoryStatus();
+    updateMembershipGenreVisibility();
 
     currentYears =
     Array.from(
@@ -391,6 +397,36 @@ async function loadVideos() {
     updateYearButton();
 
     updateDisplay();
+}
+
+// メンバーシップジャンルの表示切り替え
+function updateMembershipGenreVisibility() {
+
+    const item =
+        document.getElementById("membership-genre-item");
+
+    if (!item) {
+        return;
+    }
+
+    item.style.display =
+        showMembershipVideos ? "" : "none";
+
+    // 非表示にする場合は選択状態も解除
+    if (!showMembershipVideos) {
+
+        const checkbox =
+            item.querySelector("input");
+
+        checkbox.checked = false;
+
+        currentGenres =
+            currentGenres.filter(
+                genre => genre !== "メンバーシップ"
+            );
+
+    }
+
 }
 
 const sortDropdown =
@@ -475,6 +511,7 @@ sortDropdown
 
 });
 
+//ジャンルボタンの処理
 function updateGenreButton() {
 
     const button =
@@ -500,6 +537,7 @@ function updateGenreButton() {
     }
 }
 
+//動画時間ボタンの処理
 function updateDurationButton() {
 
     const button =
@@ -526,7 +564,7 @@ function updateDurationButton() {
             `${currentDurations.length}件選択 <span>▼</span>`;
     }
 }
-
+//投稿年ボタンの処理
 function updateYearButton() {
 
     const button =
@@ -858,6 +896,8 @@ document
                 );
             });
 
+        updateMembershipGenreVisibility();
+
         // 視聴回数をブラウザに保存
         saveViewCounts();
 
@@ -952,6 +992,7 @@ document
 
     // メンバーシップ動画を非表示にする
     showMembershipVideos = false;
+    updateMembershipGenreVisibility();
 
     // ファイル選択欄をリセット
     document.getElementById("history-zip").value = "";
